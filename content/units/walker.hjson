@@ -1,0 +1,122 @@
+// Base unit stats n shi
+// Modify stats here or replace the weapon
+
+// --Register stats↓--
+
+type: mech
+name: Walker
+description: A basic ground unit using the Walker sprite.
+health: 180
+speed: 0.8
+hitSize: 10
+rotateSpeed: 5
+armor: 1
+itemCapacity: 0
+mineTier: -1
+mineSpeed: 0
+buildSpeed: -1
+canBoost: false
+flying: false
+omniMovement: true
+drawCell: false
+
+// --Custom weapon (replaceable)↓--
+
+weapons: [
+  {
+    name: malign-orb-launcher
+    x: 0
+    y: 4
+    mirror: false
+    top: true
+    rotate: true
+    rotateSpeed: 10 // Faster tracking so snapping feels responsive
+    shootCone: 360  // CRITICAL: Allows firing even when snapped to 90° angles
+    
+    // Hides the default 360-rotating weapon sprite so our Ability can draw the 4-dir ones
+    region: clear 
+    
+    // 1. Charge timing (60 ticks = 1 second)
+    reload: 180
+    chargeSound: lasercharge2
+    shootSound: malignShoot
+    shoot: {
+      firstShotDelay: 60
+    }
+    
+    // Scales the charge effect over the 1-second delay
+    parts: [
+      {
+        type: ShapePart
+        progress: charge
+        circle: true
+        hollow: false
+        color: bf92f9
+        layer: 110
+        x: 0
+        y: 6
+        radius: 0
+        radiusTo: 8
+      }
+    ]
+
+    // 2. Main Orb Projectile
+    bullet: {
+      type: BasicBulletType
+      sprite: circle-bullet
+      width: 18
+      height: 18
+      shrinkX: 1
+      shrinkY: 1
+      
+      // Slow travel that fades out over 2 seconds (120 ticks)
+      speed: 2.2
+      drag: 0.015
+      lifetime: 120
+      damage: 80
+      pierce: true
+      pierceBuilding: true
+      
+      backColor: bf92f9
+      frontColor: ffffff
+      trailColor: bf92f9
+      trailWidth: 4
+      trailLength: 12
+      
+      // 3. Continuous Radial Burst (Spawns smaller projectiles while flying)
+      bulletInterval: 6
+      intervalBullets: 3
+      intervalRandomSpread: 360
+      intervalBullet: {
+        type: BasicBulletType
+        width: 7
+        height: 9
+        speed: 4
+        lifetime: 22
+        damage: 18
+        splashDamage: 15
+        splashDamageRadius: 20
+        backColor: bf92f9
+        frontColor: ffffff
+        hitEffect: hitBulletColor
+        despawnEffect: hitBulletColor
+      }
+
+      // Final burst right as the orb fades out
+      fragBullets: 12
+      fragRandomSpread: 360
+      fragBullet: {
+        type: BasicBulletType
+        width: 8
+        height: 10
+        speed: 4.5
+        lifetime: 25
+        damage: 20
+        splashDamage: 18
+        splashDamageRadius: 24
+        backColor: bf92f9
+        frontColor: ffffff
+      }
+    }
+  }
+]
