@@ -4,6 +4,11 @@ API used from Mindustry V8, Build 160.7
 - jinx - mod compiler/owner and coder, 
 - V.S.(Virus Sans) - Main coder and manager.
 
+## Mod intro:
+
+https://github.com/user-attachments/assets/f825e804-ca19-4edc-abbe-9971af754fcd
+
+
 ## Included:
 - Keeps the existing Walker HJSON, base icon/sprite, and axis-lock behavior.
 - Adds a per-unit Ability-based directional renderer.
